@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mind Map">
+  <title>Mind Map</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="home" class="screen">
+    <header class="top"><h1 class="home-title">Mind Maps</h1></header>
+    <main id="mapList"></main>
+    <button id="newMapBtn" class="fab" aria-label="New map"></button>
+  </div>
+
+  <div id="editor" class="screen hidden">
+    <header class="top">
+      <button id="backBtn" class="icon-btn" aria-label="All maps"></button>
+      <nav id="crumbs"></nav>
+    </header>
+    <div id="stage"><div id="world"><svg id="edges" width="1" height="1"></svg><div id="bubbles"></div></div></div>
+    <div id="outline" class="hidden"></div>
+    <button id="addBtn" class="fab" aria-label="Add idea"></button>
+    <footer class="bar">
+      <div class="seg" role="tablist">
+        <button data-view="focus">Focus</button><button data-view="whole">Whole map</button><button data-view="outline">Outline</button>
+      </div>
+      <button id="undoBtn" class="icon-btn" aria-label="Undo"></button>
+      <button id="pdfBtn" class="pill-btn" aria-label="Export PDF">PDF</button>
+    </footer>
+    <div id="obar" class="obar hidden">
+      <button data-act="outdent" aria-label="Outdent"></button>
+      <button data-act="indent" aria-label="Indent"></button>
+      <button data-act="up" aria-label="Move up"></button>
+      <button data-act="down" aria-label="Move down"></button>
+      <button data-act="note" aria-label="Note">Note</button>
+      <button data-act="map" aria-label="Show in map">Map</button>
+    </div>
+  </div>
+
+  <div id="sheet" class="sheet hidden">
+    <div class="card">
+      <textarea id="sTitle" rows="1" placeholder="Type an idea" enterkeyhint="next"></textarea>
+      <textarea id="sNote" rows="2" placeholder="Note (optional)"></textarea>
+      <div class="sheet-row">
+        <button id="sDelete" class="txt-btn danger">Delete</button>
+        <span class="flex"></span>
+        <button id="sAdd" class="txt-btn">Add inside</button>
+        <button id="sDone" class="pill-btn primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="actions" class="actions hidden"><div class="card"></div></div>
+  <div id="toast" class="toast"></div>
+  <div id="print"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

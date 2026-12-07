@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PDF test</title><link rel="stylesheet" href="../css/app.css"></head>
+<body><div id="print"></div>
+<script type="module">
+import * as M from '../js/model.js';
+import { buildPrint } from '../js/print.js';
+const m = M.sampleMap();
+const r = m.nodes[m.rootId];
+r.note = 'A quick tour of how the app works.';
+const b = r.children[0];
+m.nodes[b].note = 'Focus view shows one idea with its children around it.';
+const deep = M.addChild(m, m.nodes[b].children[0], -1, 'A deeper idea with a fairly long title to test wrapping in bubbles');
+M.addChild(m, deep, -1, 'Even deeper');
+document.getElementById('print').innerHTML = buildPrint(m);
+</script></body></html>
