@@ -14,4 +14,5 @@
 - Steady interface: controls hold size/position; disable, don't remove.
 - Dev server: launch.json "mindmap", port 5197 bound to 0.0.0.0 (phone on same Wi-Fi: http://<mac LAN IP>:5197).
 - PDF check: `tools/pdf_test.html` + headless Chrome `--print-to-pdf`. Icons: `zsh tools/render_icons.sh`.
-- Started 2026-12-06. Local only; not published anywhere.
+- Started 2026-12-06. Public repo github.com/noahwitchell/mindmap, GitHub Pages from main (push = deploy):
+  https://noahwitchell.github.io/mindmap/ . Bump CACHE in sw.js when shipping.
